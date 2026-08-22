@@ -86,10 +86,17 @@ pytest
 ## Measured results
 
 On the 39-clause hand-labelled golden set, `gemma4:e2b-mlx` scores **recall 1.000
-across all 14 labels** (no missed clause in the golden set) and **precision 0.806**,
-for a **severity-weighted false-negative rate of 0.000**. Precision was improved from
-0.644 to 0.806 by tightening two over-firing label definitions, with zero recall
-loss. 20/20 tests pass.
+across all 14 labels** — no missed clause, in any run — for a **severity-weighted
+false-negative rate of 0.000**. Precision measures **0.78–0.81**, improved from
+~0.64 by tightening two over-firing label definitions, with zero recall loss.
+20/20 tests pass.
+
+Precision is given as a range deliberately. The judge is a 2B model scored on 39
+items, so the figure moves a few points between runs; repeated runs have produced
+0.784 and 0.806 on identical inputs. Recall and the severity-weighted FNR have
+been stable at 1.000 and 0.000 across every run — those are the numbers to trust,
+and they are the ones that matter here, since a missed arbitration clause is a
+real harm while an over-flagged one costs thirty seconds of reading.
 
 ## Limitations
 
